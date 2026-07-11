@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odoo Hackathon 2026 — Mission Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#071a33;
+    --navy-bg:#0b2545;
+    --navy-panel:#0f2e57;
+    --cyan:#7ec8e3;
+    --cyan-dim:rgba(126,200,227,0.32);
+    --cyan-faint:rgba(126,200,227,0.10);
+    --amber:#f2a93b;
+    --rose:#e2665a;
+    --paper:#edf3f8;
+    --paper-dim:rgba(237,243,248,0.62);
+    --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, var(--cyan-faint) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, var(--cyan-faint) 0 1px, transparent 1px 44px),
+      var(--navy-deep);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.5;
+  }
+
+  a{ color:var(--cyan); }
+
+  ::selection{ background:var(--amber); color:var(--navy-deep); }
+
+  /* ---------- layout shells ---------- */
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px; }
+
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,26,51,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--cyan-dim);
+  }
+  .topnav-inner{
+    max-width:960px; margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; gap:18px;
+    height:52px; overflow-x:auto; white-space:nowrap;
+  }
+  .topnav-inner::-webkit-scrollbar{ display:none; }
+  .brand{
+    font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+    color:var(--amber); text-decoration:none; flex:none;
+  }
+  .topnav a.link{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+    text-decoration:none; color:var(--paper-dim); text-transform:uppercase;
+    flex:none; padding:4px 0; border-bottom:1px solid transparent;
+  }
+  .topnav a.link:hover{ color:var(--cyan); border-bottom-color:var(--cyan); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--cyan-dim);
+    overflow:hidden;
+  }
+  .stamp{
+    position:absolute; top:8px; right:24px;
+    border:2px solid var(--rose); color:var(--rose);
+    padding:6px 14px; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.14em; text-transform:uppercase;
+    transform:rotate(-7deg); opacity:.85; border-radius:2px;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.18em;
+    color:var(--amber); text-transform:uppercase; margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:var(--mono); font-weight:700; text-transform:uppercase;
+    font-size:44px; line-height:1.05; letter-spacing:.01em; margin:0 0 16px;
+    max-width:680px;
+  }
+  .hero p.lede{
+    font-size:16px; color:var(--paper-dim); max-width:600px; margin:0 0 26px;
+  }
+
+  .chiprow{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
+  .chip{
+    font-family:var(--mono); font-size:11px; letter-spacing:.06em;
+    border:1px solid var(--cyan-dim); color:var(--cyan);
+    padding:6px 10px; border-radius:3px; text-transform:uppercase;
+  }
+
+  .clockcard{
+    display:inline-flex; flex-direction:column; gap:10px;
+    background:var(--navy-panel); border:1px solid var(--cyan-dim);
+    padding:18px 22px; border-radius:4px;
+  }
+  #clock-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+    color:var(--amber); text-transform:uppercase;
+  }
+  .clockrow{ display:flex; align-items:baseline; gap:6px; }
+  .cd{ text-align:center; }
+  .cd .num{
+    font-family:var(--mono); font-weight:700; font-size:34px;
+    color:var(--paper); line-height:1; font-variant-numeric:tabular-nums;
+  }
+  .cd .unit{
+    display:block; font-family:var(--mono); font-size:9.5px;
+    color:var(--paper-dim); letter-spacing:.12em; margin-top:4px;
+  }
+  .colon{ font-family:var(--mono); font-size:28px; color:var(--cyan-dim); }
+
+  .heroActions{ margin-top:24px; }
+  .btn-ghost{
+    display:inline-block; font-family:var(--mono); font-size:12px;
+    letter-spacing:.08em; text-transform:uppercase; text-decoration:none;
+    color:var(--amber); border:1px solid var(--amber); padding:9px 16px;
+    border-radius:3px; transition:background .15s,color .15s;
+  }
+  .btn-ghost:hover{ background:var(--amber); color:var(--navy-deep); }
+
+  .confirmbar{
+    font-family:var(--mono); font-size:12px; color:var(--paper-dim);
+    border-left:2px solid var(--cyan); padding:10px 14px; margin-top:28px;
+    background:var(--cyan-faint); max-width:680px;
+  }
+  .confirmbar b{ color:var(--cyan); }
+
+  /* ---------- sections ---------- */
+  section{ padding:52px 0; border-bottom:1px solid var(--cyan-dim); }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .fig{
+    font-family:var(--mono); color:var(--amber); font-size:12.5px;
+    letter-spacing:.16em; white-space:nowrap; flex:none;
+  }
+  .section-head h2{
+    font-family:var(--mono); text-transform:uppercase; font-size:21px;
+    letter-spacing:.02em; color:var(--paper); white-space:nowrap; margin:0; flex:none;
+  }
+  .rule{ flex:1; height:1px; background:repeating-linear-gradient(90deg, var(--cyan-dim) 0 6px, transparent 6px 12px); }
+  .section-note{ color:var(--paper-dim); font-size:14.5px; max-width:680px; margin:0 0 22px; }
+
+  .panel{
+    position:relative; background:var(--navy-panel);
+    border:1px solid var(--cyan-dim); padding:22px; border-radius:2px; margin-bottom:22px;
+  }
+  .panel::before{
+    content:""; position:absolute; top:-1px; left:-1px; width:20px; height:20px;
+    border-top:2px solid var(--cyan); border-left:2px solid var(--cyan);
+  }
+  .panel::after{
+    content:""; position:absolute; bottom:-1px; right:-1px; width:20px; height:20px;
+    border-bottom:2px solid var(--cyan); border-right:2px solid var(--cyan);
+  }
+
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:14px; gap:12px; flex-wrap:wrap;
+  }
+  .panel-title{
+    font-family:var(--mono); font-size:13.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--cyan); margin:0;
+  }
+  .panel-desc{ color:var(--paper-dim); font-size:13.5px; margin:0 0 14px; }
+
+  .copybtn{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; background:transparent; color:var(--amber);
+    border:1px solid var(--amber); padding:6px 12px; border-radius:3px;
+    cursor:pointer; transition:background .15s,color .15s; flex:none;
+  }
+  .copybtn:hover{ background:var(--amber); color:var(--navy-deep); }
+  .copybtn.copied{ background:var(--cyan); color:var(--navy-deep); border-color:var(--cyan); }
+
+  pre{
+    margin:0; background:var(--navy-deep); border:1px solid var(--cyan-dim);
+    border-radius:3px; padding:16px 18px; overflow-x:auto;
+  }
+  pre code{
+    font-family:var(--mono); font-size:12.5px; line-height:1.65;
+    color:var(--paper); white-space:pre;
+  }
+
+  /* checklist */
+  .check-row{
+    display:flex; align-items:flex-start; gap:12px; padding:12px 4px;
+    border-bottom:1px dashed var(--cyan-dim); cursor:pointer; user-select:none;
+  }
+  .check-row:last-child{ border-bottom:none; }
+  .box{
+    flex:none; width:18px; height:18px; margin-top:2px;
+    border:2px solid var(--cyan); border-radius:2px; position:relative;
+  }
+  .check-row.done .box{ background:var(--cyan); }
+  .check-row.done .box::after{
+    content:""; position:absolute; left:4px; top:0px; width:5px; height:9px;
+    border-right:2px solid var(--navy-deep); border-bottom:2px solid var(--navy-deep);
+    transform:rotate(40deg);
+  }
+  .check-row span.txt{ font-size:14.5px; color:var(--paper); }
+  .check-row.done span.txt{ color:var(--paper-dim); text-decoration:line-through; }
+
+  /* timeline */
+  .tl-row{ display:grid; grid-template-columns:96px 20px 1fr; gap:0; }
+  .tl-time{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+    padding:14px 10px 14px 0; text-align:right; white-space:nowrap;
+  }
+  .tl-line{ position:relative; }
+  .tl-line::before{
+    content:""; position:absolute; left:50%; top:0; bottom:0; width:1px;
+    background:var(--cyan-dim); transform:translateX(-50%);
+  }
+  .tl-dot{
+    position:absolute; left:50%; top:20px; width:8px; height:8px;
+    background:var(--cyan); border-radius:50%; transform:translateX(-50%);
+  }
+  .tl-body{ padding:14px 0 14px 14px; }
+  .tl-body p{ margin:0 0 6px; font-size:14.5px; }
+  .tl-owner{
+    display:inline-block; font-family:var(--mono); font-size:10px;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--navy-deep);
+    background:var(--cyan); padding:2px 8px; border-radius:2px; margin-right:6px;
+  }
+  .tl-owner.all{ background:var(--amber); }
+
+  /* domain grid */
+  .grid2{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .dcard{
+    border:1px solid var(--cyan-dim); background:var(--navy-panel);
+    padding:14px 16px; border-radius:2px;
+  }
+  .dcard h4{
+    margin:0 0 4px; font-family:var(--mono); font-size:12.5px; color:var(--cyan);
+    text-transform:uppercase; letter-spacing:.04em;
+  }
+  .dcard p{ margin:0; font-size:13px; color:var(--paper-dim); }
+
+  .tagcloud{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--paper);
+    border:1px solid var(--cyan-dim); background:var(--navy-deep);
+    padding:6px 11px; border-radius:14px;
+  }
+
+  /* crew */
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .rolecard h4{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px;
+  }
+  .rolecard ul{ margin:0; padding-left:18px; font-size:13.5px; color:var(--paper-dim); }
+  .rolecard li{ margin-bottom:5px; }
+
+  .protocol{ margin-top:22px; }
+  .protocol li{ margin-bottom:8px; font-size:14px; color:var(--paper-dim); }
+
+  /* scoring */
+  .score-row{
+    display:flex; gap:14px; padding:13px 0; border-bottom:1px dashed var(--cyan-dim);
+  }
+  .score-row:last-child{ border-bottom:none; }
+  .score-num{ font-family:var(--mono); color:var(--amber); font-size:13px; flex:none; width:26px; }
+  .score-row h5{ margin:0 0 3px; font-size:14.5px; color:var(--paper); }
+  .score-row p{ margin:0; font-size:13px; color:var(--paper-dim); }
+
+  /* command table */
+  .cmd-table{ width:100%; border-collapse:collapse; margin-top:10px; }
+  .cmd-table th, .cmd-table td{
+    text-align:left; padding:12px 10px; font-size:13.5px;
+    border-bottom:1px dashed var(--cyan-dim); vertical-align:top;
+  }
+  .cmd-table th{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--amber); background:var(--navy-deep);
+  }
+  .cmd-table td:first-child{ font-family:var(--mono); color:var(--cyan); white-space:nowrap; }
+  .cmd-table tr:last-child td{ border-bottom:none; }
+
+  /* playbook steps */
+  .playbook h4{
+    font-family:var(--mono); font-size:13px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:.06em; margin:22px 0 10px;
+  }
+  .playbook h4:first-child{ margin-top:0; }
+  .playbook p{ font-size:14px; color:var(--paper-dim); margin:0 0 10px; }
+  .playbook ul{ font-size:14px; color:var(--paper-dim); margin:0 0 14px; padding-left:20px; }
+  .playbook li{ margin-bottom:6px; }
+  .pill{
+    display:inline-block; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--navy-deep);
+    background:var(--cyan); padding:3px 8px; border-radius:2px; margin-right:6px;
+  }
+
+  footer{ padding:40px 0 60px; text-align:center; }
+  footer p{ font-family:var(--mono); font-size:12px; color:var(--paper-dim); letter-spacing:.04em; }
+  footer .big{ color:var(--cyan); font-size:14px; margin-bottom:8px; }
+
+  @media (max-width:720px){
+    .hero h1{ font-size:32px; }
+    .stamp{ position:static; display:inline-block; transform:rotate(-4deg); margin-bottom:18px; }
+    .grid2, .grid3{ grid-template-columns:1fr; }
+    .cd .num{ font-size:26px; }
+    .section-head h2{ font-size:17px; }
+    .cmd-table th, .cmd-table td{ font-size:12px; padding:10px 6px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">OHK'26 // BLUEPRINT</a>
+    <a class="link" href="#kickoff">Kickoff Prompt</a>
+    <a class="link" href="#sync">Sync Prompt</a>
+    <a class="link" href="#docker">Docker</a>
+    <a class="link" href="#dockercmds">Docker Cmds</a>
+    <a class="link" href="#checklist">Pre-Flight</a>
+    <a class="link" href="#timeline">Timeline</a>
+    <a class="link" href="#domains">Targets</a>
+    <a class="link" href="#crew">Crew</a>
+    <a class="link" href="#gitplaybook">Git</a>
+    <a class="link" href="#scoring">Scoring</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="stamp">Team use only</div>
+    <p class="eyebrow">Odoo Hackathon 2026 · Virtual Round</p>
+    <h1>Mission<br>Blueprint</h1>
+    <p class="lede">Everything your team of three needs the moment the problem statement drops: a master prompt for your AI pair-programmer, a Docker setup so nobody says "works on my machine," and an 8-hour flight plan.</p>
+
+    <div class="chiprow">
+      <span class="chip">3 crew</span>
+      <span class="chip">Frontend + 2× backend (Python)</span>
+      <span class="chip">Cursor + Antigravity</span>
+      <span class="chip">Docker-first</span>
+    </div>
+
+    <div class="clockcard">
+      <span id="clock-label">Loading…</span>
+      <div class="clockrow">
+        <div class="cd"><span class="num" id="cd-d">00</span><span class="unit">Days</span></div>
+        <span class="colon">:</span>
+        <div class="cd"><span class="num" id="cd-h">00</span><span class="unit">Hrs</span></div>
+        <span class="colon">:</span>
+        <div class="cd"><span class="num" id="cd-m">00</span><span class="unit">Min</span></div>
+        <span class="colon">:</span>
+        <div class="cd"><span class="num" id="cd-s">00</span><span class="unit">Sec</span></div>
+      </div>
+    </div>
+
+    <div class="heroActions">
+      <a class="btn-ghost" href="#kickoff">Jump to master prompt ↓</a>
+    </div>
+
+    <div class="confirmbar">
+      Confirmed: virtual round runs <b>Sun 12 Jul 2026, 9:00 AM – 5:00 PM IST</b> (8 hours). Teams of up to 4, any language or framework. Problem statement is revealed at 9:00 AM sharp and only your team leader selects it.
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- KICKOFF PROMPT -->
+  <section id="kickoff">
+    <div class="section-head">
+      <span class="fig">SPEC-01</span>
+      <h2>Master Kickoff Prompt</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">The moment the problem statement is revealed, paste it into the bracket below and hand this whole block to Cursor or Antigravity as your very first message. It forces the AI to output scope, schema, API contract, Docker setup, folder structure, a timeline, and a demo script — in that order — instead of just writing random code.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Prompt · paste problem statement, then send</p>
+        <button class="copybtn" onclick="copyBlock('kickoffText', this)">Copy</button>
+      </div>
+      <pre><code id="kickoffText">ROLE
+You are the lead architect and pair-programming partner for a 3-person team in the Odoo Hackathon 2026 virtual round. We have exactly 8 hours, starting now, to design, build, and submit a working MVP. Speed and completeness beat cleverness. Every recommendation should optimize for "finishes and demos cleanly in 8 hours," not "impresses a senior engineer."
+
+TEAM
+- Member 1 (me): Frontend - React/Next.js, UI, integration
+- Member 2: Backend - Python, APIs and business logic
+- Member 3: Backend - Python, data models, auth, database
+- Tools: Cursor, Antigravity, Docker Desktop, GitHub
+- Hard requirement: all three of us must be able to run the whole stack with one command (docker compose up) on our own laptops, regardless of OS. No "works on my machine."
+
+PROBLEM STATEMENT
+[PASTE THE EXACT PROBLEM STATEMENT HERE - verbatim, do not summarize it]
+
+WHAT I NEED FROM YOU, IN THIS ORDER
+
+1. Restate the problem in plain language and list the 5-8 core entities in this domain (e.g. User, Booking, Item).
+2. Propose MVP scope split into P0 (must work live or we fail the demo), P1 (build if time allows), P2 (cut without guilt). Assume only about 5 real coding hours exist after setup, integration, and demo prep - be ruthless.
+3. Recommend a tech stack in one paragraph: frontend framework, backend framework, database, auth approach. Default to Next.js with Tailwind for frontend and FastAPI with PyMySQL and MySQL for backend unless the problem statement clearly needs something else. Only justify if you deviate from this default.
+4. Write a complete database schema (tables, columns, types, relationships) as SQL DDL, ready to paste in.
+5. Write a full REST API contract: every endpoint, method, request body, response shape, and status codes. This is the contract the frontend and backend build against in parallel, so make it unambiguous.
+6. Write a docker-compose.yml that spins up frontend, backend, MySQL, and a DB admin tool, with volumes mounted for hot reload so we never rebuild images mid-hackathon.
+7. Lay out the exact monorepo folder structure (frontend/, backend/, docker-compose.yml, .env.example, README.md), one line per folder explaining its purpose.
+8. Break the 8 hours into a timeline with an owner per task (Frontend, Backend A, Backend B) and named checkpoints where we must sync and integrate. Flag the two riskiest integration points.
+9. List realistic seed and demo data to generate now. Odoo judges score down static JSON and empty databases - everything in the demo must look real and dynamic.
+10. Write a 90-second demo script: exactly what we click through, in what order, to show the full user flow to a judge who has never seen the app.
+
+CONSTRAINTS
+- Nothing ships that can't be demoed live in under 90 seconds.
+- Every teammate has real, parallel, non-blocking work within the first 15 minutes.
+- Prefer boring, well-documented libraries over new or exotic ones - nobody can afford to debug an obscure package at hour six.
+- All secrets and config in .env.example, never hardcoded.
+- Real git commits from all three of us throughout the day. Judges explicitly evaluate collaborative repo history, not one person dumping code at the end.
+- Use dynamic data from our own database in the final build - static JSON is fine for early prototyping only.
+
+FORMAT
+Answer section by section, in the order above, with clear headers and fenced code blocks. Skip disclaimers and hedging - we are already mid-hackathon and every minute counts.</code></pre>
+    </div>
+  </section>
+
+  <!-- SYNC PROMPT -->
+  <section id="sync">
+    <div class="section-head">
+      <span class="fig">SPEC-02</span>
+      <h2>Mid-Sprint Sync Prompt</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Reuse this every ~90 minutes to force an honest status check instead of quietly falling behind. Fill in the brackets out loud as a team before sending.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Prompt · reusable check-in</p>
+        <button class="copybtn" onclick="copyBlock('syncText', this)">Copy</button>
+      </div>
+      <pre><code id="syncText">STATUS CHECK-IN - hour [X] of 8.
+
+Done: [list]
+In progress: [list]
+Blocked on: [list]
+Time remaining: [X hours]
+
+Against our original P0/P1/P2 scope, tell me:
+1. Are we still on track for every P0 item? If not, name the single highest-leverage cut to make right now.
+2. Is anything "in progress" at risk of not integrating cleanly - what should we de-risk immediately.
+3. My single next 90-minute goal, specifically.
+
+Be blunt, not encouraging. If we are behind, say so plainly.</code></pre>
+    </div>
+  </section>
+
+  <!-- DOCKER -->
+  <section id="docker">
+    <div class="section-head">
+      <span class="fig">SPEC-03</span>
+      <h2>Docker Blueprint</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Build and push this scaffold tonight, before the hackathon starts. All three of you should run <code>docker compose up</code> once tonight and confirm you land on the same result — that's the whole point of doing this in advance instead of at hour zero.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Folder structure</p>
+        <button class="copybtn" onclick="copyBlock('folderText', this)">Copy</button>
+      </div>
+      <pre><code id="folderText">hackathon-repo/
+├── docker-compose.yml
+├── .env.example
+├── README.md
+├── frontend/
+│   ├── Dockerfile.dev
+│   ├── package.json
+│   ├── app/
+│   ├── components/
+│   └── lib/
+├── backend/
+│   ├── Dockerfile.dev
+│   ├── requirements.txt
+│   ├── main.py
+│   ├── db/
+│   ├── routers/
+│   └── schemas/
+└── docs/
+    ├── schema.sql
+    └── api-contract.md</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">docker-compose.yml</p>
+        <button class="copybtn" onclick="copyBlock('composeText', this)">Copy</button>
+      </div>
+      <pre><code id="composeText">version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DATABASE_URL=mysql+pymysql://hackuser:hackpass@db:3306/hackdb
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpass
+      - MYSQL_DATABASE=hackdb
+      - MYSQL_USER=hackuser
+      - MYSQL_PASSWORD=hackpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=hackuser
+      - PMA_PASSWORD=hackpass
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">frontend/Dockerfile.dev</p>
+        <button class="copybtn" onclick="copyBlock('dockerFrontText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerFrontText">FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+CMD ["npm", "run", "dev"]</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">backend/Dockerfile.dev</p>
+        <button class="copybtn" onclick="copyBlock('dockerBackText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerBackText">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]</code></pre>
+    </div>
+  </section>
+
+  <!-- DOCKER COMMANDS -->
+  <section id="dockercmds">
+    <div class="section-head">
+      <span class="fig">SPEC-03A</span>
+      <h2>Docker Command Cheatsheet</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Commands you will actually run during the 8 hours. Pin this to your chat/channel. Run everything from the repo root where <code>docker-compose.yml</code> lives.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Start, stop, and inspect</p>
+        <button class="copybtn" onclick="copyBlock('dockerStartText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerStartText"># Start everything in the foreground (useful the first time)
+docker compose up
+
+# Start in the background so you can keep using the same terminal
+docker compose up -d
+
+# Stop all containers but keep the database volume (safe default)
+docker compose down
+
+# Stop everything and delete the database volume (nuclear option for a fresh start)
+docker compose down -v</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Rebuild and debug</p>
+        <button class="copybtn" onclick="copyBlock('dockerRebuildText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerRebuildText"># Rebuild images when you change Dockerfile or package/requirements files
+docker compose up --build
+
+# Rebuild one service only (saves time)
+docker compose up --build backend
+
+# Follow logs from all services (use Ctrl+C to stop watching)
+docker compose logs -f
+
+# Follow logs from just one service
+docker compose logs -f backend
+
+# List running containers and their health status
+docker compose ps</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Run one-off commands inside containers</p>
+        <button class="copybtn" onclick="copyBlock('dockerExecText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerExecText"># Open a shell inside the backend container to run scripts or debug
+docker compose exec backend sh
+
+# Run a Python script inside the backend container once
+docker compose exec backend python seed.py
+
+# Open a MySQL shell inside the database container
+docker compose exec db mysql -u hackuser -phackpass hackdb
+
+# Run a one-off npm command inside the frontend container
+docker compose exec frontend npm install some-package</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Quick reset guide</p>
+        <button class="copybtn" onclick="copyBlock('dockerResetText', this)">Copy</button>
+      </div>
+      <pre><code id="dockerResetText"># If "weird stuff" is happening and you want a totally clean slate:
+docker compose down -v          # stop and delete volumes
+docker compose up --build -d    # rebuild and start in background
+docker compose logs -f          # watch until services settle</code></pre>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="panel-title">Command lookup table</p>
+      </div>
+      <table class="cmd-table">
+        <thead>
+          <tr><th>Command</th><th>What it does</th><th>When to use it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>docker compose up</td><td>Starts all services</td><td>First run or when you want to watch logs</td></tr>
+          <tr><td>docker compose up -d</td><td>Starts all services in background</td><td>Normal working mode</td></tr>
+          <tr><td>docker compose down</td><td>Stops containers, keeps volumes</td><td>End of day or switching branches</td></tr>
+          <tr><td>docker compose down -v</td><td>Stops and wipes database</td><td>Fresh start after schema disasters</td></tr>
+          <tr><td>docker compose up --build</td><td>Rebuilds images, then starts</td><td>After changing Dockerfile or dependencies</td></tr>
+          <tr><td>docker compose logs -f</td><td>Streams live logs</td><td>Debugging crashes</td></tr>
+          <tr><td>docker compose exec SERVICE sh</td><td>Opens shell inside a service</td><td>Running manual scripts or inspecting state</td></tr>
+          <tr><td>docker compose ps</td><td>Lists running containers</td><td>Quick health check</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <div class="section-head">
+      <span class="fig">SPEC-04</span>
+      <h2>Pre-Flight Checklist — Tonight</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Tap an item to check it off. Finish this list before you sleep — hour zero tomorrow should be spent reading the problem statement, not installing Docker.</p>
+
+    <div class="panel">
+      <div class="check-row"><div class="box"></div><span class="txt">Install Docker Desktop on all 3 laptops. Run <code>docker --version</code> and <code>docker compose version</code> on each.</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Create the shared GitHub repo, add all 3 as collaborators, agree on branch naming (e.g. feature/xyz).</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Push the Docker scaffold above. All 3 of you run <code>docker compose up</code> and confirm it works identically.</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Confirm Cursor and Antigravity are installed, signed in, and working on all 3 machines.</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Agree on a communication channel for tomorrow (WhatsApp call / Discord, screen share ready).</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Confirm your team leader is registered and logged in — only they can select the problem statement per Odoo's rules.</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Decide the P0/P1/P2 cut discipline as a team now, so nobody has to argue about it at hour 6.</span></div>
+      <div class="check-row"><div class="box"></div><span class="txt">Set an alarm well before 9:00 AM IST. A working repo is useless with a tired brain.</span></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-head">
+      <span class="fig">SPEC-05</span>
+      <h2>8-Hour Mission Timeline</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">A default shape for the day. Adjust once you see the actual problem statement, but keep the sync checkpoints — they're what stop silent drift.</p>
+
+    <div class="panel">
+      <div class="tl-row">
+        <div class="tl-time">9:00–9:20</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Problem statement drops. Read it together out loud, run the Master Kickoff Prompt, agree on P0/P1/P2 scope as a team.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">9:20–9:45</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Finalize schema and API contract from the AI output. Boot the pre-built Docker scaffold, confirm it runs on all 3 machines.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">9:45–12:30</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner">Frontend</span><span class="tl-owner">Backend A</span><span class="tl-owner">Backend B</span><p>Parallel build block 1. Frontend: layout, routing, component shells. Backend A: schema.sql, DB layer, auth. Backend B: core endpoints, seed script.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">12:30–12:45</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Sync #1 — run the Mid-Sprint Sync Prompt. Grab lunch while your AI processes it.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">12:45–3:15</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Parallel build block 2, plus first real integration pass — wire the frontend to real endpoints as they land. Riskiest window of the day.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">3:15–3:30</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Sync #2. Freeze new features. Anything not integrated by now drops to P2, no exceptions.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">3:30–4:15</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Bug fixes, empty and error states, responsive pass, seed realistic demo data — no empty tables, no placeholder JSON.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">4:15–4:45</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Write the README, record a backup demo video, and rehearse the 90-second demo script once each.</p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">4:45–5:00</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-body"><span class="tl-owner all">All</span><p>Final commit, push, submit. Breathe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINS -->
+  <section id="domains">
+    <div class="section-head">
+      <span class="fig">SPEC-06</span>
+      <h2>Likely Target Domains</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Odoo's hackathon problems are almost always "build an MVP for a real business," not algorithmic puzzles. The pattern across 2024–2025 rounds:</p>
+
+    <div class="grid2">
+      <div class="dcard"><h4>ERP</h4><p>Inventory, manufacturing, apparel production, warehouse</p></div>
+      <div class="dcard"><h4>CRM</h4><p>Customer management, sales pipeline, support tickets</p></div>
+      <div class="dcard"><h4>Marketplace</h4><p>Farmers, skills, local services, peer-to-peer</p></div>
+      <div class="dcard"><h4>Booking</h4><p>Appointments, staff scheduling, coworking spaces</p></div>
+      <div class="dcard"><h4>HR / Fleet</h4><p>Employee management, complaint tracking, fleet ops</p></div>
+      <div class="dcard"><h4>Education</h4><p>College management, learning platforms</p></div>
+      <div class="dcard"><h4>Sustainability</h4><p>Carbon tracking, smart agriculture</p></div>
+      <div class="dcard"><h4>Healthcare / NGO</h4><p>Clinic ERP, donations, volunteer coordination</p></div>
+    </div>
+
+    <p class="section-note" style="margin-top:24px;">Most likely specific 2026 statements, based on the pattern above:</p>
+    <div class="tagcloud">
+      <span class="tag">Event Management</span>
+      <span class="tag">Rental Management</span>
+      <span class="tag">Hospital / Clinic ERP</span>
+      <span class="tag">Restaurant Management</span>
+      <span class="tag">NGO Management</span>
+      <span class="tag">College Management</span>
+      <span class="tag">Warehouse Management</span>
+      <span class="tag">Inventory + Billing</span>
+      <span class="tag">Local Services Marketplace</span>
+      <span class="tag">Volunteer Coordination</span>
+      <span class="tag">Fleet Management</span>
+      <span class="tag">Complaint Management</span>
+      <span class="tag">Smart Agriculture</span>
+      <span class="tag">Coworking Space Booking</span>
+      <span class="tag">Gym Management ERP</span>
+    </div>
+  </section>
+
+  <!-- CREW -->
+  <section id="crew">
+    <div class="section-head">
+      <span class="fig">SPEC-07</span>
+      <h2>Crew Assignments & Git Protocol</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="grid3">
+      <div class="panel rolecard">
+        <h4>Frontend — you</h4>
+        <ul>
+          <li>Scaffold the app against the API contract</li>
+          <li>Layout, routing, component shells</li>
+          <li>Wire up real API calls as endpoints land</li>
+          <li>Own UI/UX polish — this is scored explicitly</li>
+        </ul>
+      </div>
+      <div class="panel rolecard">
+        <h4>Backend A</h4>
+        <ul>
+          <li>MySQL schema (schema.sql)</li>
+          <li>DB connection + query layer (PyMySQL)</li>
+          <li>Auth and permissions</li>
+        </ul>
+      </div>
+      <div class="panel rolecard">
+        <h4>Backend B</h4>
+        <ul>
+          <li>Core business-logic endpoints</li>
+          <li>Third-party integrations, if any</li>
+          <li>Seed / demo data script</li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="protocol">
+      <li>One shared repo, short-lived feature branches — merge into main often, not once at the end.</li>
+      <li>Small, frequent commits from all three git identities. Odoo judges explicitly review collaborative repo history, not just the final diff.</li>
+      <li>Sync verbally every ~90 minutes and re-run the Mid-Sprint Sync Prompt with your AI tool at the same time.</li>
+      <li>Whoever touches the API contract announces it immediately — it's the one shared source of truth between frontend and backend.</li>
+    </ol>
+  </section>
+
+  <!-- GIT PLAYBOOK -->
+  <section id="gitplaybook">
+    <div class="section-head">
+      <span class="fig">SPEC-07A</span>
+      <h2>Git Playbook — Team Survival</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Three people, one repo, eight hours, and a lot of adrenaline. This section is designed to keep you from stepping on each other's work. Read it once tonight and treat it as law tomorrow.</p>
+
+    <div class="panel playbook">
+      <h4>Branch naming convention</h4>
+      <p>Use one consistent format so everyone knows what each branch is for at a glance:</p>
+      <pre><code>&lt;type&gt;/&lt;owner&gt;-&lt;short-description&gt;
+
+# Examples
+feature/frontend-login-page
+feature/backend-a-auth-models
+feature/backend-b-seed-data
+fix/frontend-dashboard-loading
+fix/backend-db-migration</code></pre>
+      <p><span class="pill">Allowed types</span> <code>feature</code>, <code>fix</code>, <code>docs</code>, <code>chore</code></p>
+      <p><span class="pill">Owner</span> frontend, backend-a, backend-b, or a teammate name</p>
+    </div>
+
+    <div class="panel playbook">
+      <h4>One-time setup (tonight)</h4>
+      <pre><code># Each teammate clones the repo once
+git clone https://github.com/your-team/hackathon-repo.git
+cd hackathon-repo
+
+# Confirm remotes are set correctly
+git remote -v
+
+# Make sure everyone can push to the same repo (team leader adds collaborators in GitHub settings)</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Daily workflow (do this every time you start new work)</h4>
+      <pre><code># 1. Move to main and grab the latest code
+git checkout main
+git pull origin main
+
+# 2. Create a fresh branch from latest main
+git checkout -b feature/frontend-login-page
+
+# 3. Make small, focused changes
+# ... edit files ...
+
+# 4. Stage and commit frequently (small commits are easier to review and revert)
+git add .
+git commit -m "feat(frontend): add login page layout and form state"
+
+# 5. Push your branch to GitHub
+git push origin feature/frontend-login-page</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Before creating a PR — ALWAYS merge main into your branch first</h4>
+      <p>This is the single most important habit. It makes sure your PR is tested against the code your teammates have already merged.</p>
+      <pre><code># Step 1: Save your current work and switch to main
+git checkout main
+
+# Step 2: Download the latest code from GitHub
+git pull origin main
+
+# Step 3: Return to your branch
+git checkout feature/frontend-login-page
+
+# Step 4: Merge the updated main into your branch
+git merge main
+
+# Step 5: If there are no conflicts, push the updated branch
+git push origin feature/frontend-login-page
+
+# Step 6: Open the PR on GitHub and request review from at least one teammate</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Alternative: rebase instead of merge</h4>
+      <p>Rebase keeps history cleaner, but it rewrites commits. Only use it if you are comfortable. During a hackathon, merge is safer and faster.</p>
+      <pre><code>git checkout main
+git pull origin main
+git checkout feature/frontend-login-page
+git rebase main
+
+# If conflicts appear, fix them in the files, then:
+git add .
+git rebase --continue
+
+# If you already pushed this branch before rebasing, use force-with-lease (never plain --force)
+git push --force-with-lease origin feature/frontend-login-page</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Resolving merge conflicts</h4>
+      <p>Conflicts happen when the same file was changed by two people. They look scary but are usually harmless.</p>
+      <ol>
+        <li>After <code>git merge main</code> or <code>git pull</code>, Git prints the conflicting files.</li>
+        <li>Open each conflicted file in your editor. Look for markers like <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>.</li>
+        <li>Keep the correct version, delete the marker lines, and save the file.</li>
+        <li>Stage the fixed files: <code>git add .</code></li>
+        <li>Finish the merge: <code>git merge --continue</code> (or <code>git rebase --continue</code> if rebasing).</li>
+        <li>Push the updated branch.</li>
+      </ol>
+      <pre><code># Quick check: see which files are still conflicted
+git status
+
+# If you panic during a merge, you can abort it
+git merge --abort
+
+# If you panic during a rebase, you can abort it
+git rebase --abort</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>PR rules of engagement</h4>
+      <ul>
+        <li>Keep PRs small and focused — one feature or one bug per PR.</li>
+        <li>Write the PR title as a clear action: <code>feat(frontend): add login page</code></li>
+        <li>Every PR must be reviewed by at least one teammate before merging.</li>
+        <li>Merge into <code>main</code> often. Do not wait until the end of the day.</li>
+        <li>After merging, delete the feature branch on GitHub and locally.</li>
+      </ul>
+      <pre><code># Delete local branch after merge
+git checkout main
+git pull origin main
+git branch -d feature/frontend-login-page
+
+# Or delete a branch that was discarded and not merged
+git branch -D feature/frontend-login-page</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Emergency commands</h4>
+      <pre><code># Your branch is behind main and you want the latest code
+git checkout main
+git pull origin main
+git checkout feature/frontend-login-page
+git merge main
+
+# You made a mistake on your branch and want to undo the last commit (keep the code changes)
+git reset --soft HEAD~1
+
+# You want to throw away all uncommitted changes and start fresh (dangerous!)
+git checkout -- .
+
+# You accidentally committed a secret or .env file
+git reset --soft HEAD~1
+git restore --staged .env
+# Then add .env to .gitignore and commit again
+
+# Someone else pushed changes to your branch while you were working
+git stash
+git pull origin feature/frontend-login-page
+git stash pop</code></pre>
+    </div>
+
+    <div class="panel playbook">
+      <h4>Commit message format</h4>
+      <p>Use Conventional Commits so your history is readable under pressure. Keep the message short and imperative.</p>
+      <pre><code>&lt;type&gt;(&lt;scope&gt;): &lt;short description&gt;
+
+# Examples
+feat(frontend): add login page
+feat(backend): add user auth endpoints
+fix(frontend): handle empty dashboard state
+fix(backend): correct booking status enum
+docs(readme): add setup instructions
+chore(deps): update requirements.txt</code></pre>
+      <p><span class="pill">Common types</span> <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>chore</code></p>
+    </div>
+  </section>
+
+  <!-- SCORING -->
+  <section id="scoring">
+    <div class="section-head">
+      <span class="fig">SPEC-08</span>
+      <h2>Scoring Criteria</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="section-note">Self-audit against this list in the last hour, before you submit.</p>
+
+    <div class="panel">
+      <div class="score-row"><span class="score-num">01</span><div><h5>Problem understanding</h5><p>The demo makes it obvious you understood the actual business problem, not just the keywords.</p></div></div>
+      <div class="score-row"><span class="score-num">02</span><div><h5>Technical implementation</h5><p>Working CRUD, a complete user flow end to end, no dead buttons.</p></div></div>
+      <div class="score-row"><span class="score-num">03</span><div><h5>UI/UX design</h5><p>Clean, responsive, consistent color scheme and layout — explicitly called out in Odoo's own rules.</p></div></div>
+      <div class="score-row"><span class="score-num">04</span><div><h5>Dynamic, real data</h5><p>Pull from your own database. Static JSON mocks are fine for early prototyping only, not the final build.</p></div></div>
+      <div class="score-row"><span class="score-num">05</span><div><h5>Team collaboration</h5><p>Git history shows real contributions from all three of you, not one person at the end.</p></div></div>
+      <div class="score-row"><span class="score-num">06</span><div><h5>Practicality over flash</h5><p>Odoo consistently favors feature completeness and business sense over flashy but shallow tech.</p></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="big">GO BUILD SOMETHING THAT DEMOS CLEANLY.</p>
+  <p>ODOO HACKATHON 2026 · VIRTUAL ROUND · 12 JUL 2026, 9:00 AM–5:00 PM IST</p>
+</footer>
+
+<script>
+  // ---- countdown ----
+  var startTime = new Date('2026-07-12T09:00:00+05:30');
+  var endTime   = new Date('2026-07-12T17:00:00+05:30');
+  var clockLabel = document.getElementById('clock-label');
+  var dEl = document.getElementById('cd-d');
+  var hEl = document.getElementById('cd-h');
+  var mEl = document.getElementById('cd-m');
+  var sEl = document.getElementById('cd-s');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    var now = new Date();
+    var diff, label;
+    if (now < startTime) {
+      diff = startTime - now;
+      label = 'Time to kickoff';
+    } else if (now < endTime) {
+      diff = endTime - now;
+      label = 'Time remaining in round';
+    } else {
+      diff = 0;
+      label = 'Virtual round complete';
+    }
+    clockLabel.textContent = label;
+    var totalSec = Math.max(0, Math.floor(diff/1000));
+    var days = Math.floor(totalSec/86400);
+    var hours = Math.floor((totalSec%86400)/3600);
+    var mins = Math.floor((totalSec%3600)/60);
+    var secs = totalSec%60;
+    dEl.textContent = pad(days);
+    hEl.textContent = pad(hours);
+    mEl.textContent = pad(mins);
+    sEl.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---- copy buttons ----
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyBlock(id, btn){
+    var el = document.getElementById(id);
+    var text = el.innerText;
+    var original = btn.textContent;
+    var done = function(){
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(function(){
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  // ---- checklist ----
+  document.querySelectorAll('.check-row').forEach(function(row){
+    row.addEventListener('click', function(){
+      row.classList.toggle('done');
+    });
+  });
+</script>
+
+</body>
+</html>
